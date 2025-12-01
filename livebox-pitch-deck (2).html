@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIVEBOX Cambodia - Pitch Deck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            padding: 60px 80px;
+            background: linear-gradient(135deg, #1a0033 0%, #0d001a 50%, #000000 100%);
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ff00ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .slide h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #00ffff;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .slide h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ff00ff;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #999;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .content {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #ccc;
+            max-width: 1200px;
+        }
+
+        .bullet-point {
+            margin: 20px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .bullet-point::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #00ffff;
+            font-size: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 0, 255, 0.1);
+            border: 2px solid #ff00ff;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #00ffff;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        .flow-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            gap: 20px;
+        }
+
+        .flow-item {
+            flex: 1;
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid #00ffff;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .flow-item::after {
+            content: '→';
+            position: absolute;
+            right: -30px;
+            font-size: 2rem;
+            color: #ff00ff;
+        }
+
+        .flow-item:last-child::after {
+            content: '';
+        }
+
+        .revenue-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .revenue-item {
+            background: rgba(0, 255, 255, 0.1);
+            border-left: 5px solid #00ffff;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .phase-container {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .phase {
+            flex: 1;
+            background: rgba(255, 0, 255, 0.1);
+            border: 2px solid #ff00ff;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .phase-title {
+            font-size: 1.5rem;
+            color: #00ffff;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid #00ffff;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .team-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 40px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #ff00ff;
+        }
+
+        th {
+            background: rgba(255, 0, 255, 0.3);
+            color: #00ffff;
+            font-size: 1.3rem;
+        }
+
+        td {
+            background: rgba(0, 255, 255, 0.1);
+            font-size: 1.2rem;
+        }
+
+        .highlight {
+            color: #00ffff;
+            font-weight: bold;
+        }
+
+        .tagline {
+            font-size: 3rem;
+            text-align: center;
+            margin-top: 60px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        button {
+            background: rgba(255, 0, 255, 0.3);
+            border: 2px solid #ff00ff;
+            color: #fff;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: rgba(255, 0, 255, 0.6);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-size: 1.2rem;
+            color: #999;
+            z-index: 1000;
+        }
+
+        .spotlight {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 0, 255, 0.3) 0%, transparent 70%);
+            pointer-events: none;
+            animation: spotlight 3s infinite;
+        }
+
+        @keyframes spotlight {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+
+        .use-of-funds {
+            margin-top: 40px;
+        }
+
+        .fund-item {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .fund-bar {
+            flex: 1;
+            height: 40px;
+            background: rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fund-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff00ff, #00ffff);
+            display: flex;
+            align-items: center;
+            padding-left: 15px;
+            font-weight: bold;
+        }
+
+        .brand-logos {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .brand-placeholder {
+            width: 150px;
+            height: 80px;
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <div class="spotlight" style="top: 30%; left: 50%;"></div>
+            <h1>LIVEBOX Cambodia</h1>
+            <div class="subtitle">Redefining Commerce Through Live Engagement</div>
+            <div class="content">
+                <p style="font-size: 1.5rem; margin-bottom: 30px;">Building Cambodia's first integrated livestream commerce studio and MCN network</p>
+                <p>We're LIVEBOX Cambodia — a lean, data-driven livestream commerce startup transforming how Cambodians buy and sell. Our goal is to make live shopping trusted, scalable, and export-ready.</p>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+            <h2>Market Opportunity</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">11M+</div>
+                    <div class="stat-label">Social Media Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">70%</div>
+                    <div class="stat-label">Mobile-First Consumers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">90%</div>
+                    <div class="stat-label">Static Facebook Listings</div>
+                </div>
+            </div>
+            <div class="content" style="margin-top: 50px;">
+                <p style="font-size: 1.4rem;">Cambodia's digital economy is ready for the next leap. Live commerce bridges the trust gap in online shopping while giving SMEs a human, interactive channel to sell.</p>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+            <h2>The Solution</h2>
+            <div class="content">
+                <h3 style="text-align: center; margin-bottom: 40px;">LIVEBOX = Livestream + Logistics + Analytics</h3>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🎥</div>
+                    <div class="stat-label" style="font-size: 1.3rem; color: #00ffff;">Creator Studio</div>
+                    <div style="margin-top: 10px; font-size: 1rem;">High-quality live production</div>
+                </div>
+                <div class="stat-card">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">👥</div>
+                    <div class="stat-label" style="font-size: 1.3rem; color: #00ffff;">MCN Network</div>
+                    <div style="margin-top: 10px; font-size: 1rem;">Trains and manages local hosts</div>
+                </div>
+                <div class="stat-card">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🛒</div>
+                    <div class="stat-label" style="font-size: 1.3rem; color: #00ffff;">Commerce Hub</div>
+                    <div style="margin-top: 10px; font-size: 1rem;">Integrated payment and fulfilment</div>
+                </div>
+            </div>
+            <div class="content" style="margin-top: 50px;">
+                <p>We combine China's proven live-commerce model with Cambodia's low operating cost. Our model creates a repeatable system for SMEs to sell directly to digital audiences.</p>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <h2>Product Demo / Workflow</h2>
+            <div class="flow-diagram">
+                <div class="flow-item">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">📦</div>
+                    <div>Product Prep</div>
+                </div>
+                <div class="flow-item">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">📝</div>
+                    <div>Script</div>
+                </div>
+                <div class="flow-item">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🎬</div>
+                    <div>Live Show</div>
+                </div>
+                <div class="flow-item">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">💬</div>
+                    <div>Engagement</div>
+                </div>
+                <div class="flow-item">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">💳</div>
+                    <div>Checkout</div>
+                </div>
+                <div class="flow-item">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🚚</div>
+                    <div>Fulfilment</div>
+                </div>
+            </div>
+            <div class="content" style="margin-top: 60px;">
+                <p style="font-size: 1.4rem;">It's not just video — it's a conversation. Customers see the product, ask questions, and buy instantly while our backend handles payments and delivery in real time.</p>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+            <h2>Business Model</h2>
+            <div class="revenue-grid">
+                <div class="revenue-item">
+                    <h3 style="color: #00ffff; margin-bottom: 10px;">10–20%</h3>
+                    <p>Commission per sale</p>
+                </div>
+                <div class="revenue-item">
+                    <h3 style="color: #00ffff; margin-bottom: 10px;">$100–300</h3>
+                    <p>Studio session fee</p>
+                </div>
+                <div class="revenue-item">
+                    <h3 style="color: #00ffff; margin-bottom: 10px;">Monthly</h3>
+                    <p>Retainers for brand campaigns</p>
+                </div>
+                <div class="revenue-item">
+                    <h3 style="color: #00ffff; margin-bottom: 10px;">Training</h3>
+                    <p>Host certification courses</p>
+                </div>
+            </div>
+            <div class="content" style="margin-top: 50px;">
+                <p style="font-size: 1.4rem;">LIVEBOX scales profitably. Fixed costs are minimal — most revenue comes from high-margin services and brand partnerships.</p>
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+            <h2>Market Validation & Benchmarks</h2>
+            <div class="content">
+                <div class="bullet-point">
+                    <span class="highlight">China livestream hubs</span> (Xiamen/Tianmen) average <span class="highlight">20–25% conversion</span>
+                </div>
+                <div class="bullet-point">
+                    Cambodian SMEs already experimenting on Facebook Live
+                </div>
+                <div class="bullet-point">
+                    <span class="highlight">10 brands</span> ready for pilot partnership
+                </div>
+            </div>
+            <div class="brand-logos">
+                <div class="brand-placeholder">Brand 1</div>
+                <div class="brand-placeholder">Brand 2</div>
+                <div class="brand-placeholder">Brand 3</div>
+                <div class="brand-placeholder">Brand 4</div>
+                <div class="brand-placeholder">Brand 5</div>
+                <div class="brand-placeholder">Brand 6</div>
+            </div>
+            <div class="content" style="margin-top: 50px;">
+                <p style="font-size: 1.4rem;">The demand is real — brands want access, consumers want trust. LIVEBOX provides the ecosystem to connect them.</p>
+            </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide">
+            <h2>Go-to-Market Strategy</h2>
+            <div class="phase-container">
+                <div class="phase">
+                    <div class="phase-title">🚀 Phase 1 (0–3 mo)</div>
+                    <p>Setup Phnom Penh studio, pilot 3 categories (beauty, furniture, agro)</p>
+                </div>
+                <div class="phase">
+                    <div class="phase-title">📈 Phase 2 (3–6 mo)</div>
+                    <p>Weekly live sessions, TikTok/Facebook ad campaigns</p>
+                </div>
+                <div class="phase">
+                    <div class="phase-title">🌏 Phase 3 (6–12 mo)</div>
+                    <p>Expand into export livestreams (Douyin, Alibaba Live)</p>
+                </div>
+            </div>
+            <div class="content" style="margin-top: 60px;">
+                <p style="font-size: 1.4rem;">We start lean, prove traction, and scale fast. The plan focuses on strong execution and measurable results within the first six months.</p>
+            </div>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="slide">
+            <h2>Operations & Team</h2>
+            <div class="content" style="text-align: center; margin-bottom: 30px;">
+                <h3>Team Structure: 8 People</h3>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-icon">👔</div>
+                    <div>Founder/GM</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-icon">🎬</div>
+                    <div>Studio Director</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-icon">🎤</div>
+                    <div>2–3 Hosts</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-icon">📱</div>
+                    <div>Marketing Lead</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-icon">📦</div>
+                    <div>Fulfilment Coordinator</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-icon">🤝</div>
+                    <div>Brand Partnership Manager</div>
+                </div>
+            </div>
+            <div class="content" style="margin-top: 50px;">
+                <p style="font-size: 1.4rem;">We keep operations tight — one agile team managing end-to-end production, marketing, and fulfilment.</p>
+            </div>
+        </div>
+
+        <!-- Slide 9 -->
+        <div class="slide">
+            <h2>Financials & Growth Projection</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Revenue</th>
+                        <th>Gross Margin</th>
+                        <th>Net Profit</th>
+                        <th>Streams</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2025</td>
+                        <td class="highlight">$120K</td>
+                        <td>35%</td>
+                        <td>-$10K</td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td>2026</td>
+                        <td class="highlight">$450K</td>
+                        <td>45%</td>
+                        <td class="highlight">$60K</td>
+                        <td>600</td>
+                    </tr>
+                    <tr>
+                        <td>2027</td>
+                        <td class="highlight">$1.2M</td>
+                        <td>50%</td>
+                        <td class="highlight">$250K</td>
+                        <td>1,200</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="content" style="margin-top: 50px;">
+                <p style="font-size: 1.4rem;">Break-even at month 9, with 40%+ margin scaling after year one. Each studio is modular and replicable across cities and SEZs.</p>
+            </div>
+        </div>
+
+        <!-- Slide 10 -->
+        <div class="slide">
+            <h2>Ask & Vision Forward</h2>
+            <div class="content">
+                <h3 style="text-align: center; font-size: 2.5rem; margin-bottom: 40px;">Funding Ask: <span class="highlight">$100K Seed Round</span></h3>
+                <p style="text-align: center; margin-bottom: 30px; font-size: 1.2rem;">(12-month runway)</p>
+            </div>
+            <div class="use-of-funds">
+                <h3 style="margin-bottom: 30px;">Use of Funds:</h3>
+                <div class="fund-item">
+                    <div style="width: 200px; margin-right: 20px;">Talent & Ops (40%)</div>
+                    <div class="fund-bar">
+                        <div class="fund-fill" style="width: 40%;">$40K</div>
+                    </div>
+                </div>
+                <div class="fund-item">
+                    <div style="width: 200px; margin-right: 20px;">Marketing (25%)</div>
+                    <div class="fund-bar">
+                        <div class="fund-fill" style="width: 25%;">$25K</div>
+                    </div>
+                </div>
+                <div class="fund-item">
+                    <div style="width: 200px; margin-right: 20px;">Studio Setup (20%)</div>
+                    <div class="fund-bar">
+                        <div class="fund-fill" style="width: 20%;">$20K</div>
+                    </div>
+                </div>
+                <div class="fund-item">
+                    <div style="width: 200px; margin-right: 20px;">Inventory Float (10%)</div>
+                    <div class="fund-bar">
+                        <div class="fund-fill" style="width: 10%;">$10K</div>
+                    </div>
+                </div>
+                <div class="fund-item">
+                    <div style="width: 200px; margin-right: 20px;">Working Capital (5%)</div>
+                    <div class="fund-bar">
+                        <div class="fund-fill" style="width: 5%;">$5K</div>
+                    </div>
+                </div>
+            </div>
+            <div class="content" style="margin-top: 40px; text-align: center;">
+                <p style="font-size: 1.3rem;">LIVEBOX is Cambodia's gateway into livestream-driven commerce. We aim to empower creators, uplift SMEs, and connect Cambodian products to the world.</p>
+                <div class="tagline">See it. Trust it. Buy it.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">10</span>
+    </div>
+
+    <div class="controls">
+        <button id="prev-btn">← Previous</button>
+        <button id="next-btn">Next →</button>
+        <button id="fullscreen-btn">Fullscreen</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const currentSlideEl = document.getElementById('current-slide');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const fullscreenBtn = document.getElementById('fullscreen-btn');
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            currentSlideEl.textContent = index + 1;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        fullscreenBtn.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        });
+
+        document.getElementById('total-slides').textContent = totalSlides;
+    </script>
+</body>
+</html>
